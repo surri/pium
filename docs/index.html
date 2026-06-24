@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>피움 — 진로·진학 상담 파트너 MCP</title>
+  <meta name="description" content="예측이 아니라 방향. 커리어넷·대학알리미 공식 공시데이터로 피우는 진로·진학 상담 파트너 MCP." />
+  <meta property="og:title" content="피움 — 진로·진학 상담 파트너 MCP" />
+  <meta property="og:description" content="공식 공시데이터로 학과·진로·대학을 객관적으로. 합격예측이 아니라 방향 제시." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --green: #2f9e5e;
+      --green-dark: #1f7a46;
+      --green-soft: #eaf6ee;
+      --ink: #1d2a23;
+      --muted: #5d6b63;
+      --bg: #f6faf6;
+      --card: #ffffff;
+      --line: #e4ece6;
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(31, 122, 70, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+      color: var(--ink); background: var(--bg); line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 64px 0; }
+    h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 32px; font-size: 1.02rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-soft); color: var(--green-dark);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 92px 0 72px;
+      background: radial-gradient(1200px 480px at 50% -120px, #e3f4e9 0%, var(--bg) 70%);
+    }
+    .logo { font-size: 4rem; line-height: 1; }
+    .hero h1 { font-size: 3rem; letter-spacing: -0.03em; margin: 14px 0 6px; }
+    .hero .slogan { font-size: 1.25rem; color: var(--green-dark); font-weight: 600; }
+    .hero p.lead { color: var(--muted); max-width: 600px; margin: 18px auto 0; font-size: 1.05rem; }
+    .cta { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: transform .08s ease, box-shadow .2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--green); color: #fff; box-shadow: var(--shadow); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+    /* Value cards */
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card .ic { font-size: 1.6rem; }
+    .card h3 { margin: 10px 0 6px; font-size: 1.12rem; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Tools */
+    .tools { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tool {
+      border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fcfdfc;
+    }
+    .tool code { font-size: 0.78rem; color: var(--green-dark); font-weight: 700; }
+    .tool h4 { margin: 6px 0 4px; font-size: 1rem; }
+    .tool p { font-size: 0.85rem; color: var(--muted); }
+    .tool .live { color: var(--green); font-weight: 700; font-size: 0.72rem; }
+
+    /* Examples */
+    .chats { display: grid; gap: 14px; max-width: 720px; }
+    .bubble {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .bubble .who { font-size: 0.78rem; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+    .bubble p { font-size: 0.98rem; }
+
+    /* Data sources */
+    .sources { display: flex; gap: 12px; flex-wrap: wrap; }
+    .source {
+      flex: 1 1 240px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px;
+    }
+    .source b { display: block; margin-bottom: 4px; }
+    .source small { color: var(--muted); }
+
+    /* Note banner */
+    .banner {
+      background: var(--green-soft); border: 1px solid #cfe8d8; border-radius: var(--radius);
+      padding: 22px 24px; color: var(--green-dark); font-weight: 600;
+    }
+    .banner span { font-weight: 400; color: #3a5a47; }
+
+    footer {
+      padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted);
+      font-size: 0.85rem; text-align: center; background: #fff;
+    }
+    footer a { color: var(--green-dark); }
+
+    @media (max-width: 760px) {
+      .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2.3rem; }
+      section { padding: 48px 0; }
+    }
+    @media (max-width: 460px) {
+      .grid3, .grid4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="logo">🌱</div>
+      <h1>피움</h1>
+      <div class="slogan">예측이 아니라 방향</div>
+      <p class="lead">
+        커리어넷·대학알리미 <b>공식 공시데이터</b>로 학과·진로·대학을 객관적으로 정리하고,
+        상담 문서 초안과 학생별 기록까지 돕는 <b>진로·진학 상담 파트너 MCP</b>입니다.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#tools">🛠 도구 8개 보기</a>
+        <a class="btn btn-ghost" href="https://github.com/surri/pium" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <span class="chip">왜 피움인가</span>
+      <h2>사설 배치표 말고, 정부 공시데이터로</h2>
+      <p class="sub">진학 현장의 반복적인 자료 정리를, 신뢰할 수 있는 공식 데이터로 자동화합니다.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic">📊</div>
+          <h3>객관 데이터 기반</h3>
+          <p>경쟁률·취업률·등록금·장학금을 정부 공시(대학알리미)에서 그대로. 추측이 아닌 근거.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🧭</div>
+          <h3>적성→대학 완결 루프</h3>
+          <p>흥미·강점에서 학과·직업을 찾고, 대학을 비교하고, 상담 문서까지 한 흐름으로.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🤝</div>
+          <h3>따뜻한 상담 보조</h3>
+          <p>교사를 대체하지 않습니다. 잡일을 줄여 상담에 집중하게 돕는 보조 도구.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <span class="chip">도구 8개</span>
+      <h2>피움이 할 수 있는 것</h2>
+      <p class="sub">적성 · 학과 · 직업 · 대학 · 비교 · 상담문서 · 학생기록 — 진학상담의 완결 루프.</p>
+      <div class="grid4">
+        <div class="tool"><code>search_major</code><h4>학과 찾기</h4><p>관심사·계열로 학과 탐색</p></div>
+        <div class="tool"><code>get_major</code><h4>학과 상세</h4><p>교육과정·진출·취업률</p></div>
+        <div class="tool"><code>explore_job</code><h4>직업 상세</h4><p>하는일·임금·전망</p></div>
+        <div class="tool"><code>match_aptitude</code><h4>적성 매칭 <span class="live">● LIVE</span></h4><p>흥미·강점→학과 추천</p></div>
+        <div class="tool"><code>search_university</code><h4>대학 검색·지표</h4><p>경쟁률·등록금·취업률</p></div>
+        <div class="tool"><code>compare</code><h4>대학·학과 비교</h4><p>가성비까지 한눈에</p></div>
+        <div class="tool"><code>draft_counsel</code><h4>상담 문서 초안 <span class="live">● LIVE</span></h4><p>상담 코멘트·안내문</p></div>
+        <div class="tool"><code>portfolio</code><h4>학생 진학 기록 <span class="live">● LIVE</span></h4><p>학생별 포트폴리오 기억</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="chip">이렇게 씁니다</span>
+      <h2>대화로 끝내는 진학 상담</h2>
+      <p class="sub">교사도, 학생·학부모도 같은 도구를 자연어로 사용합니다.</p>
+      <div class="chats">
+        <div class="bubble">
+          <div class="who">👩‍🏫 교사</div>
+          <p>"민지 사람 돕는 거 좋아하고 생물 잘해 — 맞는 학과랑 수도권 대학 취업률 정리해서 상담 코멘트 초안까지 써줘"</p>
+        </div>
+        <div class="bubble">
+          <div class="who">🎓 학생</div>
+          <p>"간호학과랑 물리치료학과, 등록금 대비 장학금·취업률 어디가 더 나아?"</p>
+        </div>
+        <div class="bubble">
+          <div class="who">👩‍🏫 교사</div>
+          <p>"지난번 민지 진학 포트폴리오 띄워줘, 희망대학 리스트 업데이트하게"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff; border-top:1px solid var(--line);">
+    <div class="wrap">
+      <span class="chip">데이터 출처</span>
+      <h2>전부 공식 무료 OpenAPI</h2>
+      <p class="sub">검증된 정부·공공기관 데이터만 사용합니다.</p>
+      <div class="sources">
+        <div class="source"><b>커리어넷</b><small>학과·직업·학교·진로심리검사 (교육부·한국직업능력연구원)</small></div>
+        <div class="source"><b>대학알리미</b><small>경쟁률·충원율·등록금·장학금·취업률 (대학정보공시·대교협)</small></div>
+        <div class="source"><b>공공데이터 표준데이터</b><small>전국 대학별 입학정원·입학결과</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="banner">
+        ⚖️ 합격을 예측하지 않습니다.
+        <span>피움은 사설 배치표 대신 공식 공시데이터로 <b>방향</b>을 제시합니다.
+        원서 접수·신청 대행은 하지 않으며, 모든 결과는 참고용으로 최종 판단은 학생·보호자·담당 교사가 내립니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>🌱 <b>피움 (pium-mcp)</b> · 진로·진학 상담 파트너 MCP</p>
+      <p style="margin-top:8px;">데이터 출처: 커리어넷 · 대학알리미(대학정보공시) · 공공데이터포털 &nbsp;|&nbsp;
+        <a href="https://github.com/surri/pium" target="_blank" rel="noopener">소스 코드</a></p>
+      <p style="margin-top:8px; font-size:0.8rem;">본 서비스는 공식 공시데이터 기반의 참고 정보를 제공하며 합격을 보장·예측하지 않습니다.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
